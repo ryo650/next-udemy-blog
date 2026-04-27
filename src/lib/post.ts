@@ -35,6 +35,7 @@ export async function searchPosts(search: string){
     const normalizedSearch = decodedSearch.replace(/[s　]+/g,'').trim()
     const searchWoords = normalizedSearch.split(' ').filter(Boolean)
 
+    // 各ワードに対してタイトルまたは内容にそのワードが含まれる条件を作成
     const filters = searchWoords.map( word => ({
         OR : [
             { title: { contains: word }},
@@ -43,6 +44,7 @@ export async function searchPosts(search: string){
     }))
 
     return await prisma.post.findMany({
+        // すべてのワードがタイトルまたは内容のいずれかに含まれる投稿を検索データベースで検索
         where: {
             AND: filters
         },

@@ -32,7 +32,7 @@ export default function SearchBox() {
     <>
       <Input
         placeholder="記事を検索"
-        className="w-[200-px] lg:w-[300px]"
+        className="w-[200-px] lg:w-[300px] bg-white"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />

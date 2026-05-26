@@ -28,7 +28,7 @@ model Post {
   id String @id @default(cuid())
   title String 
   content String
-  topImage String
+  topImage String?
   published Boolean @default(true)
   authorId String
   author User @relation(fields: [authorId], references: [id], onDelete: Cascade)

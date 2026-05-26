@@ -1,6 +1,10 @@
-import { getPost} from "@/lib/post";
+import { getPost } from "@/lib/post";
 import { notFound } from "next/navigation"
 import Image from "next/image";
+import ReactMarkdown from "react-markdown"
+import remarkGfm from "remark-gfm"
+import rehypeHighlight from "rehype-highlight"
+import "highlight.js/styles/github.css"; // コードハイライト用のスタイル
 import {
     Card,
     CardAction,
@@ -44,13 +48,20 @@ export default async function PostPage({ params }: Params) {
                             投稿者: {post.author.name}
                         </p>
                         <time className="text-sm text-gray-500">
-                            { format(new Date(post.createdAt), "yyyy年MM月dd日 HH:mm", { locale: ja }) }
+                            {format(new Date(post.createdAt), "yyyy年MM月dd日 HH:mm", { locale: ja })}
                         </time>
                     </div>
                     <CardTitle className="text-3xl font-bold">{post.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="pb-6">
-                    {post.content}
+                    <div className="prose max-w-none">
+                        <ReactMarkdown
+                            remarkPlugins={[remarkGfm]}
+                            rehypePlugins={[rehypeHighlight]}
+                            skipHtml={false} // HTMLスキップを無効化
+                            unwrapDisallowed={true} // Markdownの改行を解釈
+                        >{post.content}</ReactMarkdown>
+                    </div>
                 </CardContent>
             </Card>
         </div>
